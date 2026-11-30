@@ -1,0 +1,17 @@
+# Python environment
+venv/
+__pycache__/
+*.pyc
+.env
+
+# Mac
+.DS_Store
+
+# Large files: datasets and model weights
+datasets/
+*.pt
+*.pth
+*.ckpt
+
+# Frontend (later)
+node_modules/
