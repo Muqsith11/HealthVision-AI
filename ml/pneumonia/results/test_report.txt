@@ -1,0 +1,13 @@
+Test accuracy: 0.9142 (618 images)
+
+              precision    recall  f1-score   support
+
+      NORMAL      0.989     0.779     0.872       231
+   PNEUMONIA      0.883     0.995     0.936       387
+
+    accuracy                          0.914       618
+   macro avg      0.936     0.887     0.904       618
+weighted avg      0.923     0.914     0.912       618
+
+[[180  51]
+ [  2 385]]
