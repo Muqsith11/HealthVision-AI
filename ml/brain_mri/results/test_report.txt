@@ -1,0 +1,17 @@
+Test accuracy: 0.9571 (1584 images)
+
+              precision    recall  f1-score   support
+
+      glioma      1.000     0.837     0.911       386
+  meningioma      0.927     0.995     0.960       398
+     notumor      0.917     1.000     0.957       400
+   pituitary      0.997     0.993     0.995       400
+
+    accuracy                          0.957      1584
+   macro avg      0.961     0.956     0.956      1584
+weighted avg      0.960     0.957     0.956      1584
+
+[[323  28  35   0]
+ [  0 396   1   1]
+ [  0   0 400   0]
+ [  0   3   0 397]]
