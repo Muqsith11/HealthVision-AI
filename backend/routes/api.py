@@ -3,7 +3,7 @@ import io
 from flask import Blueprint, jsonify, request
 from PIL import Image, UnidentifiedImageError
 
-from services import inference
+from services import explain, inference
 
 api = Blueprint("api", __name__, url_prefix="/api")
 
@@ -45,4 +45,8 @@ def predict():
     except (UnidentifiedImageError, OSError, Image.DecompressionBombError):
         return error("The uploaded file is not a valid image.", 400)
 
-    return jsonify(inference.predict(module, image))
+    result = inference.predict(module, image)
+    if request.form.get("explain", "").lower() == "true":
+        result["heatmap_png_base64"] = explain.heatmap_png_base64(module, image)
+        result["heatmap_note"] = explain.NOTE
+    return jsonify(result)
