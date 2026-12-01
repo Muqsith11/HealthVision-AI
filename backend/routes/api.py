@@ -2,8 +2,9 @@ import io
 
 from flask import Blueprint, jsonify, request
 from PIL import Image, UnidentifiedImageError
+from pymongo.errors import PyMongoError
 
-from services import explain, inference
+from services import explain, history, inference
 
 api = Blueprint("api", __name__, url_prefix="/api")
 
@@ -46,7 +47,21 @@ def predict():
         return error("The uploaded file is not a valid image.", 400)
 
     result = inference.predict(module, image)
+    result["saved_to_history"] = history.save_analysis(result)
     if request.form.get("explain", "").lower() == "true":
         result["heatmap_png_base64"] = explain.heatmap_png_base64(module, image)
         result["heatmap_note"] = explain.NOTE
     return jsonify(result)
+
+
+@api.get("/history")
+def history_list():
+    try:
+        limit = min(max(int(request.args.get("limit", 20)), 1), 100)
+    except ValueError:
+        return error("limit must be a whole number.", 400)
+    module = request.args.get("module") or None
+    try:
+        return jsonify(history.recent(limit, module))
+    except PyMongoError:
+        return error("The history database is not available.", 503)
