@@ -1,0 +1,48 @@
+import io
+
+from flask import Blueprint, jsonify, request
+from PIL import Image, UnidentifiedImageError
+
+from services import inference
+
+api = Blueprint("api", __name__, url_prefix="/api")
+
+Image.MAX_IMAGE_PIXELS = 50_000_000  # refuse absurdly large images
+
+
+def error(message, status):
+    return jsonify({"error": message}), status
+
+
+@api.get("/health")
+def health():
+    return jsonify({"status": "ok"})
+
+
+@api.get("/modules")
+def modules():
+    return jsonify([
+        {"id": name, "title": cfg["title"], "image_type": cfg["image_type"]}
+        for name, cfg in inference.available_modules().items()
+    ])
+
+
+@api.post("/predict")
+def predict():
+    module = request.form.get("module", "")
+    if module not in inference.available_modules():
+        return error(f"Unknown or unavailable module '{module}'.", 400)
+
+    file = request.files.get("image")
+    if file is None or file.filename == "":
+        return error("No image uploaded. Send the file in the 'image' field.", 400)
+
+    try:
+        data = file.read()
+        Image.open(io.BytesIO(data)).verify()  # checks that the file really is an image
+        image = Image.open(io.BytesIO(data))   # verify() uses up the file, so reopen it
+        image.load()
+    except (UnidentifiedImageError, OSError, Image.DecompressionBombError):
+        return error("The uploaded file is not a valid image.", 400)
+
+    return jsonify(inference.predict(module, image))
