@@ -1,0 +1,172 @@
+.app {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.header h1 {
+  margin: 0;
+  color: #124a8c;
+  font-size: 1.8rem;
+}
+
+.header p {
+  margin: 4px 0 16px;
+  color: #5b6675;
+}
+
+.banner {
+  background: #fff4d6;
+  border: 1px solid #f0d58a;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(20, 40, 80, 0.12);
+}
+
+.card h2 {
+  margin: 0 0 14px;
+  font-size: 1.1rem;
+}
+
+label {
+  display: block;
+  margin: 14px 0 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+select,
+input[type="file"] {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #c9d1dc;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+button {
+  margin-top: 18px;
+  width: 100%;
+  padding: 11px;
+  border: 0;
+  border-radius: 8px;
+  background: #1f6fd6;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #a9bfdc;
+  cursor: not-allowed;
+}
+
+.preview,
+.heatmap img {
+  display: block;
+  max-width: 100%;
+  max-height: 260px;
+  margin-top: 12px;
+  border-radius: 8px;
+}
+
+.hint {
+  color: #5b6675;
+  font-size: 0.85rem;
+  margin: 6px 0;
+}
+
+.label-small {
+  margin: 0;
+  color: #5b6675;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.prediction {
+  margin: 2px 0 6px;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #124a8c;
+}
+
+.bars {
+  margin: 16px 0;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 105px 1fr 56px;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+  font-size: 0.9rem;
+}
+
+.bar-track {
+  height: 10px;
+  background: #e4e9f1;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: #2f7de1;
+}
+
+.bar-value {
+  text-align: right;
+  color: #5b6675;
+}
+
+.heatmap {
+  margin-top: 18px;
+}
+
+.error {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: #fde8e8;
+  border: 1px solid #f3b4b4;
+  border-radius: 8px;
+  color: #8a1c1c;
+  font-size: 0.9rem;
+}
+
+.disclaimer {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid #e4e9f1;
+  color: #5b6675;
+  font-size: 0.8rem;
+}
