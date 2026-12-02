@@ -170,3 +170,66 @@ button:disabled {
   color: #5b6675;
   font-size: 0.8rem;
 }
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tab {
+  width: auto;
+  margin-top: 0;
+  padding: 8px 18px;
+  background: #e4e9f1;
+  color: #1c2430;
+}
+
+.tab.active {
+  background: #1f6fd6;
+  color: #fff;
+}
+
+.history-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.history-head h2 {
+  margin: 0;
+}
+
+.secondary {
+  width: auto;
+  margin-top: 0;
+  padding: 7px 14px;
+  background: #e4e9f1;
+  color: #1c2430;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid #e4e9f1;
+}
+
+th {
+  color: #5b6675;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
