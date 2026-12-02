@@ -1,13 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { getHistory, getModules } from "./api";
+import { pretty } from "./labels";
 
 const SERVER_DOWN =
   "Cannot reach the server. Is the Flask backend running on port 5001?";
 
-const pretty = (label) =>
-  label === "notumor"
-    ? "No tumor"
-    : label.charAt(0).toUpperCase() + label.slice(1).toLowerCase();
 
 export default function History() {
   const [rows, setRows] = useState(null);

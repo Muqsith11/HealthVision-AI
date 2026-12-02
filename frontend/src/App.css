@@ -125,7 +125,7 @@ button:disabled {
 
 .bar-row {
   display: grid;
-  grid-template-columns: 105px 1fr 56px;
+  grid-template-columns: 170px 1fr 56px;
   align-items: center;
   gap: 8px;
   margin: 6px 0;

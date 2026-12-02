@@ -27,6 +27,6 @@ MODULES = {
         "image_type": "Dermatoscope image of a pigmented skin lesion",
         "checkpoint": ROOT / "ml" / "skin" / "weights" / "best.pt",
         "resize": "center_crop",
-        "enabled": False,  # switch on after the real skin model is trained
+        "enabled": True,  # switch on after the real skin model is trained
     },
 }
