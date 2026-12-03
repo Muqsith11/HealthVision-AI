@@ -18,7 +18,7 @@ def _collection():
     return _client[DB_NAME]["analyses"]
 
 
-def save_analysis(result):
+def save_analysis(result, user):
     """Store the outcome of one analysis. The image itself is never stored.
     Returns True if saved, False if the database was unavailable."""
     doc = {
@@ -26,6 +26,8 @@ def save_analysis(result):
         "prediction": result["prediction"],
         "confidence": result["confidence"],
         "probabilities": result["probabilities"],
+        "user_id": user["id"],
+        "user_name": user["name"],
         "created_at": datetime.now(timezone.utc),
     }
     try:
@@ -36,9 +38,13 @@ def save_analysis(result):
         return False
 
 
-def recent(limit=20, module=None):
+def recent(limit=20, module=None, user_id=None):
     """Latest analyses, newest first. Raises PyMongoError if the database is down."""
-    query = {"module": module} if module else {}
+    query = {}
+    if module:
+        query["module"] = module
+    if user_id:
+        query["user_id"] = user_id
     docs = _collection().find(query).sort("created_at", DESCENDING).limit(limit)
     return [{
         "id": str(d["_id"]),
@@ -46,5 +52,6 @@ def recent(limit=20, module=None):
         "prediction": d["prediction"],
         "confidence": d["confidence"],
         "probabilities": d["probabilities"],
+        "user_name": d.get("user_name", ""),
         "created_at": d["created_at"].replace(tzinfo=timezone.utc).isoformat(),
     } for d in docs]
