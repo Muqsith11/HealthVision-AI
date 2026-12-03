@@ -16,6 +16,10 @@ const LABELS = {
   mel: "Melanoma",
   nv: "Melanocytic nevus (mole)",
   vasc: "Vascular lesion",
+  // Breast ultrasound
+  benign: "Benign lesion",
+  malignant: "Malignant lesion",
+  normal: "Normal breast tissue",
 };
 
 export const pretty = (code) => LABELS[code] || code;

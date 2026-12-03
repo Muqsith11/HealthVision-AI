@@ -27,6 +27,13 @@ MODULES = {
         "image_type": "Dermatoscope image of a pigmented skin lesion",
         "checkpoint": ROOT / "ml" / "skin" / "weights" / "best.pt",
         "resize": "center_crop",
-        "enabled": True,  # switch on after the real skin model is trained
+        "enabled": True,
+    },
+    "ultrasound": {
+        "title": "Breast ultrasound classification",
+        "image_type": "Breast ultrasound image",
+        "checkpoint": ROOT / "ml" / "ultrasound" / "weights" / "best.pt",
+        "resize": "square",
+        "enabled": True,
     },
 }
