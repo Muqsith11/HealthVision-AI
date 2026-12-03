@@ -1,0 +1,16 @@
+Test accuracy: 0.8696 | balanced accuracy: 0.8612 (69 images)
+Malignant recall: 0.960 (24 of 25 malignant images found)
+
+              precision    recall  f1-score   support
+
+      benign      0.966     0.824     0.889        34
+   malignant      0.800     0.960     0.873        25
+      normal      0.800     0.800     0.800        10
+
+    accuracy                          0.870        69
+   macro avg      0.855     0.861     0.854        69
+weighted avg      0.882     0.870     0.870        69
+
+[[28  4  2]
+ [ 1 24  0]
+ [ 0  2  8]]
